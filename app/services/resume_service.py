@@ -219,15 +219,8 @@ class ResumeService:
             )
             candidate = await self.candidates.create(candidate)
         else:
-            # Clear related entities for re-parse
-            for collection in (
-                candidate.experiences,
-                candidate.education,
-                candidate.certifications,
-                candidate.projects,
-            ):
-                # Relationships may not be loaded; load profile
-                pass
+            # Related entities will be cleared and re-added below
+            pass
 
         profile = await self.candidates.get_profile(candidate.id) or candidate
         profile.full_name = parsed.get("full_name") or profile.full_name
