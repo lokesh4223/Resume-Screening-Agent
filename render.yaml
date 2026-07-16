@@ -1,0 +1,50 @@
+# Render Blueprint (optional)
+# Deploy: connect this repo in Render and use this blueprint, or create services manually.
+
+services:
+  - type: web
+    name: resume-screening-api
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: resume-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: resume-redis
+          property: connectionString
+      - key: STORAGE_BACKEND
+        value: local
+      - key: USE_LOCAL_EMBEDDINGS
+        value: "true"
+
+  - type: worker
+    name: resume-screening-worker
+    runtime: docker
+    dockerCommand: celery -A app.workers.celery_app.celery_app worker -Q parsing,screening,celery -l info --concurrency=2
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: resume-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: resume-redis
+          property: connectionString
+
+databases:
+  - name: resume-db
+    plan: starter
