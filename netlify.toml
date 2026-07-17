@@ -11,3 +11,7 @@
 
 [build.environment]
   NODE_VERSION = "18"
+
+# Context-specific environment variables
+[context.production.environment]
+  VITE_API_URL = "https://resume-screening-api.onrender.com"

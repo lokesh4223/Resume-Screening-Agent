@@ -25,6 +25,8 @@ services:
         value: local
       - key: USE_LOCAL_EMBEDDINGS
         value: "true"
+      - key: CORS_ORIGINS
+        value: https://resumeagentcheck.netlify.app
 
   - type: worker
     name: resume-screening-worker

@@ -2,7 +2,9 @@
 import type { FixResumeResponse, ResumeRevisionListItem } from "./types/fixResume";
 
 
-const API = "/api/v1";
+// Use environment variable for backend URL, fallback to relative path for development
+const API_BASE = import.meta.env.VITE_API_URL || "";
+const API = API_BASE ? `${API_BASE}/api/v1` : "/api/v1";
 
 export type TokenResponse = {
   access_token: string;
